@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>College Student Online Registration</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js"></script>
+ 
+</head>
+<body>
+  <!-- FULL SCREEN POPUP (NEXT SCREEN) -->
+  <div id="popup" class="overlay">
+    <div class="popup-card">
+      <div class="popup-header">
+        <h2>🎉 Registration Successful</h2>
+        <span id="regIdPill" class="pill-id"></span>
+      </div>
+      <div id="popupContent" class="popup-body">
+        <!-- Filled by JS -->
+      </div>
+      <div class="popup-actions">
+        <button id="closePopup" class="btn-secondary">Back to Form</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="shell">
+    <div class="card">
+      <div class="card-inner">
+        <header>
+          <div class="college-info">
+            <h1>College Student Online Registration</h1>
+            <p>Fill in the details carefully. All fields marked with <span class="req">*</span> are mandatory.</p>
+          </div>
+          <div class="badge">
+            <span>🎓</span>
+            <span>New Academic Year · 2025–26</span>
+          </div>
+        </header>
+
+        <form id="studentForm" novalidate>
+          <!-- Personal details -->
+          <div class="field">
+            <label for="fullName">Full Name <span class="req">*</span></label>
+            <input id="fullName" name="fullName" type="text" required placeholder="Enter student's full name" />
+          </div>
+
+          <div class="field">
+            <label for="dob">Date of Birth <span class="req">*</span></label>
+            <input id="dob" name="dob" type="date" required />
+          </div>
+
+          <div class="field">
+            <label>Gender <span class="req">*</span></label>
+            <div class="radio-row">
+              <label class="radio-pill">
+                <input type="radio" name="gender" value="Male" required />
+                <span>Male</span>
+                <span class="indicator"></span>
+              </label>
+              <label class="radio-pill">
+                <input type="radio" name="gender" value="Female" />
+                <span>Female</span>
+                <span class="indicator"></span>
+              </label>
+              <label class="radio-pill">
+                <input type="radio" name="gender" value="Other" />
+                <span>Other</span>
+                <span class="indicator"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="email">Email ID <span class="req">*</span></label>
+            <input id="email" name="email" type="email" required placeholder="student@gmail.com" />
+          </div>
+
+          <div class="field">
+            <label for="phone">Mobile Number <span class="req">*</span></label>
+            <input id="phone" name="phone" type="tel" required minlength="8" maxlength="15" placeholder="+91-XXXXXXXXXX" />
+          </div>
+
+          <div class="field">
+            <label for="altPhone">Alternate Contact</label>
+            <input id="altPhone" name="altPhone" type="tel" minlength="8" maxlength="15" placeholder="Parent / Guardian number" />
+          </div>
+
+          <div class="field full-row">
+            <label for="address">Communication Address <span class="req">*</span></label>
+            <textarea id="address" name="address" required placeholder="House no, street, area, city, state, PIN"></textarea>
+          </div>
+
+          <div class="field">
+            <label for="course">Course <span class="req">*</span></label>
+            <select id="course" name="course" required>
+              <option value="" disabled selected>Select course</option>
+              <option value="B.E. / B.Tech">B.E. / B.Tech</option>
+              <option value="B.Sc">B.Sc</option>
+              <option value="B.Com">B.Com</option>
+              <option value="BCA">BCA</option>
+              <option value="MCA">MCA</option>
+              <option value="MBA">MBA</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="department">Department / Branch <span class="req">*</span></label>
+            <input id="department" name="department" type="text" required placeholder="e.g. CSE, ECE, Mechanical" />
+          </div>
+
+          <div class="field">
+            <label for="year">Year of Study <span class="req">*</span></label>
+            <select id="year" name="year" required>
+              <option value="" disabled selected>Select year</option>
+              <option value="I Year">I Year</option>
+              <option value="II Year">II Year</option>
+              <option value="III Year">III Year</option>
+              <option value="IV Year">IV Year</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="rollNo">College Roll No / USN</label>
+            <input id="rollNo" name="rollNo" type="text" placeholder="Assigned by college (if any)" />
+          </div>
+
+          <div class="field">
+            <label for="previousPercentage">Previous Exam % / CGPA</label>
+            <input id="previousPercentage" name="previousPercentage" type="number" step="0.01" min="0" max="100" placeholder="e.g. 8.12 or 78.5" />
+          </div>
+
+          <div class="field">
+            <label for="bloodGroup">Blood Group</label>
+            <input id="bloodGroup" name="bloodGroup" type="text" placeholder="e.g. B+ / O-" />
+          </div>
+
+          <div class="field full-row">
+            <label>Areas of Interest</label>
+            <div class="help">Select one or more areas you are interested in.</div>
+            <div class="check-row" style="margin-top: 0.3rem;">
+              <label class="check-pill">
+                <input type="checkbox" name="interests" value="Coding" />
+                <span>Coding / Programming</span>
+                <span class="indicator"></span>
+              </label>
+              <label class="check-pill">
+                <input type="checkbox" name="interests" value="Sports" />
+                <span>Sports</span>
+                <span class="indicator"></span>
+              </label>
+              <label class="check-pill">
+                <input type="checkbox" name="interests" value="Music" />
+                <span>Music / Arts</span>
+                <span class="indicator"></span>
+              </label>
+              <label class="check-pill">
+                <input type="checkbox" name="interests" value="Research" />
+                <span>Research / Projects</span>
+                <span class="indicator"></span>
+              </label>
+              <label class="check-pill">
+                <input type="checkbox" name="interests" value="Clubs" />
+                <span>Clubs & Events</span>
+                <span class="indicator"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="field full-row">
+            <label>Declaration <span class="req">*</span></label>
+            <div class="help">
+              I hereby declare that the information given above is true to the best of my knowledge.
+            </div>
+            <label class="radio-pill" style="margin-top: 0.3rem; max-width: 330px;">
+              <input type="checkbox" id="declaration" name="declaration" required />
+              <span>I agree & accept</span>
+              <span class="indicator"></span>
+            </label>
+          </div>
+
+          <div class="actions">
+            <button type="button" class="btn btn-outline" id="resetBtn">
+              Reset form
+            </button>
+            <div>
+              <div class="small-note">Click submit to complete your registration.</div>
+              <button type="submit" class="btn btn-primary" id="submitBtn">
+                Submit Registration →
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+  <script>
+    
+    (function () {
+      const form = document.getElementById("studentForm");
+      const resetBtn = document.getElementById("resetBtn");
+      const popup = document.getElementById("popup");
+      const popupContent = document.getElementById("popupContent");
+      const regIdPill = document.getElementById("regIdPill");
+      const closePopup = document.getElementById("closePopup");
+
+      function generateRegId() {
+        const year = new Date().getFullYear();
+        const rand = Math.floor(Math.random() * 9000) + 1000;
+        return "REG-" + year + "-" + rand;
+      }
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        // Basic validation
+        const fields = form.querySelectorAll("input, select, textarea");
+        let firstInvalid = null;
+        fields.forEach(function (el) {
+          if (!el.checkValidity() && !firstInvalid) {
+            firstInvalid = el;
+          }
+        });
+        if (firstInvalid && firstInvalid.reportValidity) {
+          firstInvalid.reportValidity();
+          return;
+        }
+
+        if (form.phone.value && form.phone.value.length < 8) {
+          alert("Please enter a valid mobile number (at least 8 characters).");
+          form.phone.focus();
+          return;
+        }
+
+        const interestNodes = form.querySelectorAll("input[name='interests']:checked");
+        const interests = [];
+        interestNodes.forEach(function (n) {
+          interests.push(n.value);
+        });
+
+        const studentData = {
+          registrationId: generateRegId(),
+          name: form.fullName.value,
+          dob: form.dob.value,
+          gender: form.gender.value,
+          email: form.email.value,
+          phone: form.phone.value,
+          address: form.address.value,
+          course: form.course.value,
+          department: form.department.value,
+          year: form.year.value,
+          rollNo: form.rollNo.value || "Not provided",
+          previousPercentage: form.previousPercentage.value || "Not provided",
+          bloodGroup: form.bloodGroup.value || "Not provided",
+          interests: interests.length > 0 ? interests.join(", ") : "None"
+        };
+
+       
+        regIdPill.textContent = studentData.registrationId;
+        popupContent.innerHTML = `
+          <p><strong>Name:</strong> ${studentData.name}</p>
+          <p><strong>Date of Birth:</strong> ${studentData.dob}</p>
+          <p><strong>Gender:</strong> ${studentData.gender}</p>
+          <p><strong>Email:</strong> ${studentData.email}</p>
+          <p><strong>Mobile:</strong> ${studentData.phone}</p>
+          <p><strong>Address:</strong> ${studentData.address}</p>
+          <p><strong>Course:</strong> ${studentData.course}</p>
+          <p><strong>Department:</strong> ${studentData.department}</p>
+          <p><strong>Year:</strong> ${studentData.year}</p>
+          <p><strong>Roll No / USN:</strong> ${studentData.rollNo}</p>
+          <p><strong>Previous % / CGPA:</strong> ${studentData.previousPercentage}</p>
+          <p><strong>Blood Group:</strong> ${studentData.bloodGroup}</p>
+          <p><strong>Interests:</strong> ${studentData.interests}</p>
+        `;
+
+        // Show popup screen
+        popup.classList.add("show");
+
+        // You can send data to backend here with fetch() if needed
+
+        // Clear form after showing popup
+        form.reset();
+      });
+
+      closePopup.addEventListener("click", function () {
+        popup.classList.remove("show");
+      });
+
+      resetBtn.addEventListener("click", function () {
+        form.reset();
+      });
+    })();
+
+  </script>
+</body>
+</html>
